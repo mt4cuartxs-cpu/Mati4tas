@@ -17,3 +17,18 @@ if (menuToggle instanceof HTMLButtonElement && mainNav instanceof HTMLElement) {
     });
   });
 }
+
+const cookieNotice = document.querySelector("#cookie-notice");
+const cookieDismiss = document.querySelector("#cookie-dismiss");
+const cookieNoticeKey = "red-alitas-cookie-notice-dismissed";
+
+if (cookieNotice instanceof HTMLElement && cookieDismiss instanceof HTMLButtonElement) {
+  if (window.localStorage.getItem(cookieNoticeKey) !== "true") {
+    cookieNotice.hidden = false;
+  }
+
+  cookieDismiss.addEventListener("click", () => {
+    window.localStorage.setItem(cookieNoticeKey, "true");
+    cookieNotice.hidden = true;
+  });
+}
